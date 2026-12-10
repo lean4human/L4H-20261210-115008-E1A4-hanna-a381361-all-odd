@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)$ be a rational formal power series defining the exponential generating function of OEIS A381361,\n\n$$A(x)=\\sum_{n\\geq 0}a(n)\\frac{x^n}{n!}\n=\\exp\\!\\left(\\int_0^x \\operatorname{abs}\\!\\left(\\frac{1}{A(t)^2}\\right)\\,dt\\right),$$\n\nwhere $\\operatorname{abs}$ takes the absolute value of each coefficient of a formal series.",
+      "id": "formal-source-equation",
+      "lean_fragment": "def hannaA381361IsSourceSeries (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧\n    ∃ I : PowerSeries ℚ,\n      PowerSeries.constantCoeff I = 0 ∧\n      PowerSeries.derivative I =\n        PowerSeries.mk (fun n => |PowerSeries.coeff n ((A ^ 2)⁻¹)|) ∧\n      A = (PowerSeries.exp ℚ).subst I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the defining equation has a solution",
+      "id": "source-existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, hannaA381361IsSourceSeries A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its exponential generating function coefficient $a(n)=n![x^n]A(x)$",
+      "id": "egf-coefficient",
+      "lean_fragment": "PowerSeries.coeff n A * (n.factorial : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every solution $A$ and every nonnegative integer $n$, its exponential generating function coefficient $a(n)=n![x^n]A(x)$ is an odd integer. Equivalently,\n\n$$\\forall n\\in\\mathbb N,\\quad \\exists z\\in\\mathbb Z,\\quad a(n)=2z+1.$$",
+      "id": "universal-odd-integrality",
+      "lean_fragment": "∀ A : PowerSeries ℚ, hannaA381361IsSourceSeries A →\n      ∀ n : ℕ, ∃ z : ℤ,\n        PowerSeries.coeff n A * (n.factorial : ℚ) = (2 : ℚ) * (z : ℚ) + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a33bfc4a3326564ff32bf12c4c0ad42e07f588a3",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for an existing normalized rational formal series and an odd integer EGF coefficient at each natural index of every such solution. The integer witness also establishes integrality.",
+      "credit": "Paul D. Hanna is credited for the first COMMENTS observation in OEIS A381361 revision 25. TrureTuring is credited for the later proof in the separately cited pinned theorem.",
+      "motivation": "Hanna recorded an apparent parity law for the sequence defined by an implicit exponential generating function. An all-index result goes beyond the entries listed in the fixed OEIS revision.",
+      "statement": "Let $A(x)$ be a rational formal power series defining the exponential generating function of OEIS A381361,\n\n$$A(x)=\\sum_{n\\geq 0}a(n)\\frac{x^n}{n!}\n=\\exp\\!\\left(\\int_0^x \\operatorname{abs}\\!\\left(\\frac{1}{A(t)^2}\\right)\\,dt\\right),$$\n\nwhere $\\operatorname{abs}$ takes the absolute value of each coefficient of a formal series.\n\nHanna observed that all terms appear to be odd. Show that the defining equation has a solution and that for every solution $A$ and every nonnegative integer $n$, its exponential generating function coefficient $a(n)=n![x^n]A(x)$ is an odd integer. Equivalently,\n\n$$\\forall n\\in\\mathbb N,\\quad \\exists z\\in\\mathbb Z,\\quad a(n)=2z+1.$$",
+      "title": "Hanna’s conjecture that every term of OEIS A381361 is odd"
+    },
+    "zh": {
+      "contribution": "命题要求归一化的有理形式方程有解，并要求每个解在每个自然数下标的指数生成函数系数都能写成二倍整数加一。",
+      "credit": "Paul D. Hanna 提出第 25 版 OEIS 条目第一条评论的奇性观察。现有完整形式化证明归于另行引用的固定 TrureTuring 声明。",
+      "motivation": "Hanna 在 OEIS A381361 中观察到隐式指数生成函数所定义的数列各项似乎均为奇数。题目询问该规律是否适用于全部下标。",
+      "statement": "设 $A(x)$ 为定义 OEIS A381361 的指数生成函数的有理系数形式幂级数，\n\n$$A(x)=\\sum_{n\\geq 0}a(n)\\frac{x^n}{n!}\n=\\exp\\!\\left(\\int_0^x \\operatorname{abs}\\!\\left(\\frac{1}{A(t)^2}\\right)\\,dt\\right),$$\n\n其中 $\\operatorname{abs}$ 表示对形式级数的每个系数取绝对值。\n\nHanna 观察到该数列各项似乎均为奇数。证明定义方程存在解，且对任意解 $A$ 及每个非负整数 $n$，其指数生成函数系数 $a(n)=n![x^n]A(x)$ 均为奇整数。等价地，\n\n$$\\forall n\\in\\mathbb N,\\quad \\exists z\\in\\mathbb Z,\\quad a(n)=2z+1.$$",
+      "title": "Hanna 关于 OEIS A381361 各项均为奇数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115008-E1A4-hanna-a381361-all-odd",
+  "review_scope": {
+    "boundary_cases": "The offset is zero, so the quantifier includes index zero. The constant term is one and zero factorial is one, so the odd witness can be zero at this index.",
+    "correspondence": {
+      "conclusion": "There exists a source series, and for each source series and each natural index the EGF coefficient equals two times an integer plus one in the rational coefficient field.",
+      "correspondence": "The series predicate matches the normalized equation. The target conjoins an existential source witness with a separate universal parity assertion over solutions and indices.",
+      "definitions": "The source series is a formal exponential of the zero-constant primitive of the coefficientwise absolute value of the reciprocal square. The EGF coefficient is factorial times ordinary coefficient.",
+      "hypotheses": "Work in rational formal power series with constant term one and choose a primitive with constant term zero. Integrality is a conclusion witnessed by an integer, and the definitions use only formal operations.",
+      "reviewer": "site-review-P9tIYnKuSj8aLmf21c8xVAvcTfN0y0JCP2J-my_nbiQ",
+      "scope": "This is the oddness observation for the reciprocal square in the first COMMENTS item. The second COMMENTS item, positive even exponent generalization and auxiliary identities are separate.",
+      "source_statement": "The target answers the first COMMENTS observation in OEIS A381361 revision 25. The NAME supplies the defining equation and the first FORMULA line specifies its EGF."
+    },
+    "dependencies": "The frozen target uses Mathlib formal power series inversion, derivative and exponential substitution. The statement itself uses the normalized primitive and coefficientwise rational absolute value.",
+    "domains": "The series and primitive lie in PowerSeries over the rationals. Indices are naturals and the parity witness is an integer cast to the rationals for comparison.",
+    "nonvacuity": "An explicit first conjunct requires existence of a normalized source solution. The all-solution implication must then apply to that witness as well as any other solution.",
+    "preparer": "site-publication-a33bfc4a3326564ff32bf12c4c0ad42e07f588a3",
+    "reviewer": "site-review-P9tIYnKuSj8aLmf21c8xVAvcTfN0y0JCP2J-my_nbiQ",
+    "source_sha256": "2cf9078b36aa58f0a517a2b4161548370e5ffc41ce6cc0dd02dde6179e01226b",
+    "target_digest": "ae67ea75bd8bfb6b469539f59b1fdec1a5c7958d444fdebeb269bcc165f43847"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Internal revision #25, first %C line (fixed HTML line 160), “All terms appear to be odd.” The defining equation and coefficientwise absolute value are in %N (line 157), the EGF normalization is in the first %F line (line 169), and offset zero is in %O (line 316). The entry is dated February 26, 2025 (%A) and revision #25 is dated April 23, 2026 (%I).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna recorded the oddness observation in OEIS A381361. TrureTuring establishes the complete source-specific assertion in D5.S1.Recurrence.Parity.HannaA381361AllOdd.result at 1161e97e2525bf5f234321685d4420c8c52f30a4, including existence and integrality of the EGF coefficients.",
+    "revision": "a33bfc4a3326564ff32bf12c4c0ad42e07f588a3",
+    "sha256": "2cf9078b36aa58f0a517a2b4161548370e5ffc41ce6cc0dd02dde6179e01226b"
+  },
+  "source_digest": "2cf9078b36aa58f0a517a2b4161548370e5ffc41ce6cc0dd02dde6179e01226b",
+  "sources": {
+    "README.md": {
+      "sha256": "2cf9078b36aa58f0a517a2b4161548370e5ffc41ce6cc0dd02dde6179e01226b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef hannaA381361IsSourceSeries (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧\n    ∃ I : PowerSeries ℚ,\n      PowerSeries.constantCoeff I = 0 ∧\n      PowerSeries.derivative I =\n        PowerSeries.mk (fun n => |PowerSeries.coeff n ((A ^ 2)⁻¹)|) ∧\n      A = (PowerSeries.exp ℚ).subst I\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, hannaA381361IsSourceSeries A) ∧\n    ∀ A : PowerSeries ℚ, hannaA381361IsSourceSeries A →\n      ∀ n : ℕ, ∃ z : ℤ,\n        PowerSeries.coeff n A * (n.factorial : ℚ) = (2 : ℚ) * (z : ℚ) + 1\n",
+    "state": "preparing",
+    "target_digest": "ae67ea75bd8bfb6b469539f59b1fdec1a5c7958d444fdebeb269bcc165f43847"
+  },
+  "target_id": "proposition"
+}
