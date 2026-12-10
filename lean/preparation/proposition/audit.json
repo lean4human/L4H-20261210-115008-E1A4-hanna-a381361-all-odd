@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero the source EGF begins with one. Constant coefficient one makes the reciprocal square well defined, and I has zero constant coefficient.",
+      "clause": "formal-source-equation",
+      "conclusion": "The derivative of I is the coefficientwise absolute reciprocal square and A equals the formal exponential substituted at I.",
+      "definitions": "The reciprocal square is inverse after squaring. Absolute value is taken on each rational coefficient of that inverse and those values form a new power series.",
+      "dependencies": "The source NAME and EGF example describe the operator and normalization. The Lean counterpart uses Mathlib formal inverse, derivative and exp substitution.",
+      "hypotheses": "A has constant coefficient one, as in the source EGF example. I has constant coefficient zero, fixing the integration constant and enabling formal substitution.",
+      "nonvacuity": "The defining predicate is realized by the series demanded in the first conjunct of the target. The definition itself leaves existence as a proof obligation.",
+      "quantifiers": "The source predicate is defined for each rational series A and binds one rational primitive I existentially inside the predicate.",
+      "scope_and_credit": "This is the reciprocal-square defining equation from Paul D. Hanna’s A381361 entry. Its coefficientwise operation and exponent are part of the scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalized degree-zero coefficients are one for A and zero for its primitive. An arbitrary series with a free integration constant is outside this obligation.",
+      "clause": "source-existence",
+      "conclusion": "At least one rational formal series satisfies the literal normalized defining equation stated in the frozen manuscript.",
+      "definitions": "The existence witness must satisfy the whole source-series predicate, including the normalized primitive and formal exponential identity.",
+      "dependencies": "The existence clause depends on the preceding source predicate. The separately pinned result establishes this conjunct along with parity.",
+      "hypotheses": "Existence is required without any preselected solution, parity hypothesis or assumption that the rational EGF coefficients are integral.",
+      "nonvacuity": "If the source equation had no rational formal solution, the existential conjunct would be false even though a universal implication alone would hold.",
+      "quantifiers": "A single existential binder over rational formal series appears at the head of the conjunction, before the separate all-solutions requirement.",
+      "scope_and_credit": "The frozen manuscript makes existence explicit for the EGF implicit in Hanna’s entry. The existence proof is part of the credited TrureTuring settlement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the factorial multiplier is one, so the EGF term equals the constant coefficient one. No index shift appears in the Lean expression.",
+      "clause": "egf-coefficient",
+      "conclusion": "The left side of the Lean parity equality is the EGF sequence term a(n) used in the oddness observation.",
+      "definitions": "The ordinary series coefficient at degree n is multiplied by n factorial, cast into the rationals, giving the EGF coefficient from the source.",
+      "dependencies": "The first OEIS FORMULA line gives the factorial denominator and OFFSET gives the initial index. Mathlib supplies the ordinary coefficient and natural factorial.",
+      "hypotheses": "The source expansion runs from zero in the formal series ring. The equation identifying an EGF coefficient uses no assumption of its integrality.",
+      "nonvacuity": "The coefficient is defined at every natural index for every formal power series, including the normalized witness supplied by the existence conjunct.",
+      "quantifiers": "For a source solution A the coefficient expression is evaluated at any natural index n in the universal parity assertion.",
+      "scope_and_credit": "This clause preserves Hanna’s EGF convention for A381361 and keeps the parity assertion tied to the sequence entries named by the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural indices include zero. The fixed normalization gives a(0) equal to one and admits integer witness zero at that boundary.",
+      "clause": "universal-odd-integrality",
+      "conclusion": "Every EGF coefficient of every normalized rational solution is an odd integer, which is the affirmative proposition corresponding to the first COMMENTS item.",
+      "definitions": "Oddness means equality in the rationals to two times the cast of an integer z plus one. This witnesses integrality and the odd residue together.",
+      "dependencies": "The parity assertion uses the source-series predicate and factorial-normalized coefficient. The pinned upstream theorem has the same all-solution and all-index quantifiers.",
+      "hypotheses": "The implication assumes exactly the normalized defining equation for A. It assumes no parity, integrality, convergence, truncation or positive-index restriction.",
+      "nonvacuity": "The universal implication is accompanied by the separate existential conjunct, so it applies to an actual normalized source solution.",
+      "quantifiers": "For every rational series A satisfying the source predicate and each natural n, there exists an integer z that may depend on A and n.",
+      "scope_and_credit": "Hanna is the source of the oddness observation, and the pinned TrureTuring theorem proves it. Divisibility by five is the separate second source comment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f003db6f3cf5bcdc15dbd9dc4ec93b556b313296b7a2fc057798defbfbe693d6",
+  "repository": "lean4human/L4H-20261210-115008-E1A4-hanna-a381361-all-odd",
+  "reviewer_operation": "site-review-P9tIYnKuSj8aLmf21c8xVAvcTfN0y0JCP2J-my_nbiQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses account for the normalized defining equation in OEIS NAME, its explicit existence obligation in the frozen manuscript, the factorial normalization from the first FORMULA item and every index of the first COMMENTS assertion. The offset in OFFSET is zero. The last display expresses odd integrality of the coefficient attached to a given solution, while the preceding prose and Lean retain both the existence and the all-solutions obligations. The second COMMENTS conjecture and auxiliary identities have distinct source coordinates and are outside this target.",
+  "source_digest": "2cf9078b36aa58f0a517a2b4161548370e5ffc41ce6cc0dd02dde6179e01226b",
+  "target_id": "proposition"
+}
