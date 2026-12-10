@@ -24,6 +24,30 @@
           "value": "该猜想确定一个隐式定义的形式级数的所有指数生成函数系数的奇偶性，同时确立这些系数的整数性。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset is zero, so the quantifier includes index zero. The constant term is one and zero factorial is one, so the odd witness can be zero at this index.",
+        "correspondence": {
+          "conclusion": "There exists a source series, and for each source series and each natural index the EGF coefficient equals two times an integer plus one in the rational coefficient field.",
+          "correspondence": "The series predicate matches the normalized equation. The target conjoins an existential source witness with a separate universal parity assertion over solutions and indices.",
+          "definitions": "The source series is a formal exponential of the zero-constant primitive of the coefficientwise absolute value of the reciprocal square. The EGF coefficient is factorial times ordinary coefficient.",
+          "hypotheses": "Work in rational formal power series with constant term one and choose a primitive with constant term zero. Integrality is a conclusion witnessed by an integer, and the definitions use only formal operations.",
+          "reviewer": "site-review-P9tIYnKuSj8aLmf21c8xVAvcTfN0y0JCP2J-my_nbiQ",
+          "scope": "This is the oddness observation for the reciprocal square in the first COMMENTS item. The second COMMENTS item, positive even exponent generalization and auxiliary identities are separate.",
+          "source_statement": "The target answers the first COMMENTS observation in OEIS A381361 revision 25. The NAME supplies the defining equation and the first FORMULA line specifies its EGF."
+        },
+        "dependencies": "The frozen target uses Mathlib formal power series inversion, derivative and exponential substitution. The statement itself uses the normalized primitive and coefficientwise rational absolute value.",
+        "domains": "The series and primitive lie in PowerSeries over the rationals. Indices are naturals and the parity witness is an integer cast to the rationals for comparison.",
+        "evidence": {
+          "audit_sha256": "d81939fea30f37959db7ae4621130854fab4283f6a819dd153fe6feb6a629002",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f003db6f3cf5bcdc15dbd9dc4ec93b556b313296b7a2fc057798defbfbe693d6"
+        },
+        "nonvacuity": "An explicit first conjunct requires existence of a normalized source solution. The all-solution implication must then apply to that witness as well as any other solution.",
+        "preparer": "site-publication-a33bfc4a3326564ff32bf12c4c0ad42e07f588a3",
+        "reviewer": "site-review-P9tIYnKuSj8aLmf21c8xVAvcTfN0y0JCP2J-my_nbiQ",
+        "source_sha256": "2cf9078b36aa58f0a517a2b4161548370e5ffc41ce6cc0dd02dde6179e01226b",
+        "target_digest": "ae67ea75bd8bfb6b469539f59b1fdec1a5c7958d444fdebeb269bcc165f43847"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "a33bfc4a3326564ff32bf12c4c0ad42e07f588a3",
         "sha256": "2cf9078b36aa58f0a517a2b4161548370e5ffc41ce6cc0dd02dde6179e01226b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ae67ea75bd8bfb6b469539f59b1fdec1a5c7958d444fdebeb269bcc165f43847"
     }
   }
