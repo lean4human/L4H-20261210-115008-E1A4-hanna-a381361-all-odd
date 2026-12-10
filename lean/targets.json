@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115008-E1A4-hanna-a381361-all-odd",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)$ be a rational formal power series defining the exponential generating function of OEIS A381361,\n\n$$A(x)=\\sum_{n\\geq 0}a(n)\\frac{x^n}{n!}\n=\\exp\\!\\left(\\int_0^x \\operatorname{abs}\\!\\left(\\frac{1}{A(t)^2}\\right)\\,dt\\right),$$\n\nwhere $\\operatorname{abs}$ takes the absolute value of each coefficient of a formal series.\n\nHanna observed that all terms appear to be odd. Show that the defining equation has a solution and that for every solution $A$ and every nonnegative integer $n$, its exponential generating function coefficient $a(n)=n![x^n]A(x)$ is an odd integer. Equivalently,\n\n$$\\forall n\\in\\mathbb N,\\quad \\exists z\\in\\mathbb Z,\\quad a(n)=2z+1.$$",
+          "title": "Hanna’s conjecture that every term of OEIS A381361 is odd",
+          "value": "The conjecture determines the parity of every exponential generating function coefficient of an implicitly defined formal series while also establishing their integrality."
+        },
+        "zh": {
+          "statement": "设 $A(x)$ 为定义 OEIS A381361 的指数生成函数的有理系数形式幂级数，\n\n$$A(x)=\\sum_{n\\geq 0}a(n)\\frac{x^n}{n!}\n=\\exp\\!\\left(\\int_0^x \\operatorname{abs}\\!\\left(\\frac{1}{A(t)^2}\\right)\\,dt\\right),$$\n\n其中 $\\operatorname{abs}$ 表示对形式级数的每个系数取绝对值。\n\nHanna 观察到该数列各项似乎均为奇数。证明定义方程存在解，且对任意解 $A$ 及每个非负整数 $n$，其指数生成函数系数 $a(n)=n![x^n]A(x)$ 均为奇整数。等价地，\n\n$$\\forall n\\in\\mathbb N,\\quad \\exists z\\in\\mathbb Z,\\quad a(n)=2z+1.$$",
+          "title": "Hanna 关于 OEIS A381361 各项均为奇数的猜想",
+          "value": "该猜想确定一个隐式定义的形式级数的所有指数生成函数系数的奇偶性，同时确立这些系数的整数性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Internal revision #25, first %C line (fixed HTML line 160), “All terms appear to be odd.” The defining equation and coefficientwise absolute value are in %N (line 157), the EGF normalization is in the first %F line (line 169), and offset zero is in %O (line 316). The entry is dated February 26, 2025 (%A) and revision #25 is dated April 23, 2026 (%I).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna recorded the oddness observation in OEIS A381361. TrureTuring establishes the complete source-specific assertion in D5.S1.Recurrence.Parity.HannaA381361AllOdd.result at 1161e97e2525bf5f234321685d4420c8c52f30a4, including existence and integrality of the EGF coefficients.",
+        "revision": "a33bfc4a3326564ff32bf12c4c0ad42e07f588a3",
+        "sha256": "2cf9078b36aa58f0a517a2b4161548370e5ffc41ce6cc0dd02dde6179e01226b"
+      },
+      "state": "preparing",
+      "target_digest": "ae67ea75bd8bfb6b469539f59b1fdec1a5c7958d444fdebeb269bcc165f43847"
+    }
+  }
 }
